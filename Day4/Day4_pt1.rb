@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Day1
+class Day4
 
   def initialize
     @instructions = []
@@ -16,12 +16,7 @@ class Day1
     new_inst = instruction.gsub('?', '')
     regex = instruction.gsub('?', '.')
 
-    #puts "Instruction: #{instruction}"
-    #puts "New Instruction: #{new_inst}"
-    #puts "Regex: #{regex}"
-
     if new_inst.empty?
-     # puts "Single character instruction, returning: #{new_inst}"
       return'b'
     end
 
@@ -29,11 +24,8 @@ class Day1
     curr_size = 1
     while curr_size < max_size
       all_comb = new_inst.chars.repeated_permutation(curr_size).map(&:join)
-      #puts "All combinations of size #{curr_size}: #{all_comb}"
       res = all_comb.select { |combination| match_pattern?(regex, combination) }
-      #puts "Matching combinations: #{res}"
       if res.any?
-       # puts "Found matching combinations: #{res}"
         return res.first
       end
 
@@ -51,13 +43,10 @@ class Day1
   end 
 
   def count_instructions
-    # generate combinations
-    # validate if matches the mattern
     count = 0
 
     @instructions.each do |instruction|
       resulting_combination = find_combination(instruction)
-      #puts "Resulting combination for instruction '#{instruction}': #{resulting_combination}"
       count += resulting_combination.length if resulting_combination
     end 
 

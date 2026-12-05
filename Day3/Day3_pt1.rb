@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Day1
+class Day3
 
   def initialize
     @tree_coords = Set.new
